@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple AI chatbot foundation built with plain HTML, CSS, and JavaScript." />
+  <meta name="color-scheme" content="light dark" />
+  <title>AI Chat</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="app-title">
+        <span class="app-logo" aria-hidden="true">✦</span>
+        <div>
+          <h1>AI Chat</h1>
+          <p class="app-subtitle">Your friendly neighborhood bot</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="clear-chat" class="icon-button" type="button" title="Clear chat" aria-label="Clear chat">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" />
+          </svg>
+        </button>
+        <button id="theme-toggle" class="icon-button" type="button" title="Toggle dark mode" aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="messages" class="messages" aria-live="polite" aria-label="Chat messages">
+      <div id="empty-state" class="empty-state">
+        <span class="empty-icon" aria-hidden="true">👋</span>
+        <p>Start a conversation</p>
+        <small>Say hello and the bot will reply.</small>
+      </div>
+
+      <div id="typing-indicator" class="message bot typing-row" hidden>
+        <div class="bubble typing-bubble" aria-label="Bot is typing">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="composer">
+      <form id="chat-form" class="composer-form" autocomplete="off">
+        <div class="input-wrap">
+          <textarea
+            id="message-input"
+            rows="1"
+            placeholder="Type a message..."
+            aria-label="Message"
+          ></textarea>
+          <button id="send-button" class="send-button" type="submit" aria-label="Send message">
+            <span>Send</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z" />
+            </svg>
+          </button>
+        </div>
+        <p class="hint">Enter to send &middot; Shift + Enter for a new line</p>
+      </form>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
